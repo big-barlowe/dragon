@@ -602,6 +602,8 @@ pub enum PromptMode {
     /// Always the pad's pictures: Xbox, or PlayStation symbols with a
     /// PlayStation pad connected.
     Controller,
+    /// Always PlayStation symbols, whichever pad is connected.
+    PlayStation,
     /// No button pictures; the prompts keep their words.
     Off,
 }
@@ -612,6 +614,7 @@ impl PromptMode {
             Self::Auto => "auto",
             Self::Keyboard => "keyboard",
             Self::Controller => "controller",
+            Self::PlayStation => "playstation",
             Self::Off => "off",
         }
     }
@@ -620,7 +623,8 @@ impl PromptMode {
         match idx {
             1 => Self::Keyboard,
             2 => Self::Controller,
-            3 => Self::Off,
+            3 => Self::PlayStation,
+            4 => Self::Off,
             _ => Self::Auto,
         }
     }
@@ -630,7 +634,8 @@ impl PromptMode {
             Self::Auto => 0,
             Self::Keyboard => 1,
             Self::Controller => 2,
-            Self::Off => 3,
+            Self::PlayStation => 3,
+            Self::Off => 4,
         }
     }
 
@@ -639,7 +644,8 @@ impl PromptMode {
         match v.trim().to_ascii_lowercase().as_str() {
             "auto" => Some(Self::Auto),
             "keyboard" | "keys" | "keycaps" | "kb" | "mnk" | "pc" => Some(Self::Keyboard),
-            "controller" | "pad" | "gamepad" | "xbox" | "playstation" | "ps" | "dualsense" => Some(Self::Controller),
+            "controller" | "pad" | "gamepad" | "xbox" => Some(Self::Controller),
+            "playstation" | "ps" | "dualsense" => Some(Self::PlayStation),
             "off" | "none" | "hidden" => Some(Self::Off),
             _ => None,
         }
@@ -1159,7 +1165,7 @@ pub(crate) fn hooks_wanted() -> bool {
     })
 }
 
-/// The button prompts asked for (`Prompts = auto|keyboard|controller|off` /
+/// The button prompts asked for (`Prompts = auto|keyboard|controller|playstation|off` /
 /// `NOCX_PROMPTS`), and whether Mouse & keyboard is on (which `auto` follows).
 pub fn prompt_mode() -> (PromptMode, bool) {
     let b = current();
@@ -1459,6 +1465,17 @@ fn look(keys: f32, mouse: f32) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn prompt_modes_round_trip() {
+        for idx in 0..5 {
+            let mode = PromptMode::from_index(idx);
+            assert_eq!(mode.to_index(), idx);
+            assert_eq!(PromptMode::parse(mode.as_str()), Some(mode));
+        }
+        assert_eq!(PromptMode::parse("playstation"), Some(PromptMode::PlayStation));
+        assert_eq!(PromptMode::parse("xbox"), Some(PromptMode::Controller));
+    }
 
     #[test]
     fn default_profile_round_trips_cleanly() {

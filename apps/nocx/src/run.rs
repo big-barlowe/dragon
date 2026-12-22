@@ -157,6 +157,7 @@ pub fn run(
     //     switched live; with it off, the pad's pictures
     //   keyboard: key caps
     //   controller: the pad's pictures (PlayStation symbols with a DualSense/DS4 connected, else the title's Xbox ones)
+    //   playstation: PlayStation symbols, whichever pad is connected
     //   off: no pictures
     {
         use nocx_game::prompts::Style;
@@ -166,6 +167,7 @@ pub fn run(
         let style = match mode {
             PromptMode::Auto if mnk_on => Some(Style::Live { playstation: playstation_pad_present() }),
             PromptMode::Auto | PromptMode::Controller => pad_pictures(),
+            PromptMode::PlayStation => Some(Style::PlayStation),
             PromptMode::Keyboard => Some(Style::KeyCaps),
             PromptMode::Off => Some(Style::Hidden),
         };

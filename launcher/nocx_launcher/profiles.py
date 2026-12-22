@@ -320,6 +320,7 @@ PROMPTS = {
     "auto": "Auto (follows the device you use)",
     "keyboard": "Keyboard keys",
     "controller": "Controller buttons",
+    "playstation": "PlayStation buttons (any controller)",
     "off": "Off (no button icons)",
 }
 

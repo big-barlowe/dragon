@@ -457,7 +457,7 @@ fn control_choice_count(row: ControlRow) -> usize {
     match row {
         ControlRow::Enabled | ControlRow::InvertY | ControlRow::MenuMouse | ControlRow::Quit => 2,
         ControlRow::VehicleAutoCenter | ControlRow::ResetDefaults => 3,
-        ControlRow::Prompts => 4,
+        ControlRow::Prompts => 5,
         ControlRow::Sensitivity => SENS_STEPS.len(),
         ControlRow::Bind(_) => 0,
     }
@@ -825,7 +825,7 @@ fn control_row_info(item: ControlRow) -> (&'static str, String, &'static str, &'
             "Button prompts",
             b.prompts.as_str().to_owned(),
             "next start",
-            "Button icons: auto (key caps or pad pictures by the device you use last), keyboard, controller, or off (no icons).",
+            "Button icons: auto (key caps or pad pictures by the device you use last), keyboard, controller, playstation (always PlayStation symbols), or off (no icons).",
         ),
         ControlRow::Bind(i) => {
             let m = mnk::CONTROLS[i];
